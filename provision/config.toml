@@ -1,0 +1,10 @@
+# Sandbox-specific Codex configuration.
+# Uncomment and replace the example settings for a custom Responses API.
+# model = "your-codex-model-id"
+# model_provider = "custom_gateway"
+#
+# [model_providers.custom_gateway]
+# name = "Custom gateway"
+# base_url = "https://codex-api.example.com/v1"
+# wire_api = "responses"
+# env_key = "CUSTOM_API_KEY"

@@ -1,0 +1,45 @@
+schemaVersion: "1"
+name: my-sandbox
+agent: shell
+workspace: ./workspace
+
+kits:
+  - docker.io/sbx/shell@sha256:c7879526bf4198df93ba9adcd000225592d161bc831f310989adb00aaa267ff0
+  - docker.io/sbx/codex-mixin:latest
+  - docker.io/sbx/claude-mixin:latest
+  - docker.io/sbx/github-cli:latest
+  - docker.io/sbx/mise:latest
+  - ./kits/git-ssh
+
+secrets:
+  github:
+    command: gh auth token --hostname github.com
+
+bindings:
+  github:
+    apiKey:
+      domains:
+        - api.github.com
+        - github.com
+        - uploads.github.com
+  openai:
+    oauth:
+      domains:
+        - auth.openai.com
+        - chatgpt.com
+
+additionalWorkspaces: []
+  # Remove [] and uncomment the mounts you want to use.
+  # 追加で共有する場合は [] を削除し、必要な項目のコメントを外します。
+  # - path: ../repoA
+  #   readOnly: false
+  # - path: ../repoB
+  #   readOnly: true
+
+sandboxOptions:
+  skills: readonly
+
+lifecycle:
+  postCreate:
+    - name: Configure Codex and install shared mise tools
+      command: sh ./provision/apply.sh "$SBX_SANDBOX_NAME"

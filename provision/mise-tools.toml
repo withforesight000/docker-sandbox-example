@@ -1,0 +1,6 @@
+[tools]
+ast-grep = "latest"
+fd = "latest"
+jq = "latest"
+rg = "latest"
+yq = "latest"

@@ -1,0 +1,16 @@
+schemaVersion: "3"
+kind: mixin
+displayName: Git SSH
+
+capabilities:
+  - type: com.docker.sandbox/ssh-agent@1
+    config:
+      phase: runtime
+      unrestricted: false
+      authenticate:
+        - git@github.com
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - github.com:22
